@@ -3,6 +3,7 @@
 import React, { useMemo, useState, useCallback } from "react";
 import Image from "next/image";
 import DataTable, { TableColumn } from "react-data-table-component";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Search, SlidersHorizontal, Plus, Eye, Pencil, Trash2,
@@ -104,9 +105,9 @@ export default function Products() {
     },
     {
       name: "Type",
-      selector: (row: any) => row.type ?? "",
+      selector: (row: Product) => row.type ?? "",
       sortable: true,
-      cell: (row: any) => (
+      cell: (row: Product) => (
         <span className={`px-2.5 py-1 rounded-full text-[11px] font-medium ${
           row.type === "sale"
             ? "bg-primary-light text-primary"
@@ -118,9 +119,9 @@ export default function Products() {
     },
     {
       name: "Price",
-      selector: (row: any) => row.price,
+      selector: (row: Product) => row.price,
       sortable: true,
-      cell: (row: any) => (
+      cell: (row: Product) => (
         <span className="font-serif text-[17px] font-semibold text-primary leading-none">
           {row.price}
           {row.type === "rent" && (
@@ -131,18 +132,18 @@ export default function Products() {
     },
     {
       name: "Location",
-      selector: (row: any) => row.location ?? "",
+      selector: (row: Product) => row.location ?? "",
       sortable: true,
-      cell: (row: any) => (
+      cell: (row: Product) => (
         <span className="text-[12px] text-tertiary">{row.location}</span>
       ),
     },
     {
       name: "Beds / Baths",
-      selector: (row: any) => `${row.bedrooms} bd · ${row.bathrooms} ba`,
+      selector: (row: Product) => `${row.bedrooms} bd · ${row.bathrooms} ba`,
       sortable: true,
 
-      cell: (row: any) => (
+      cell: (row: Product) => (
         <span className="text-[12px] text-tertiary">
           {row.bedrooms} bd · {row.bathrooms} ba
         </span>
@@ -150,9 +151,9 @@ export default function Products() {
     },
     {
       name: "Status",
-      selector: (row: any) => row.stock,
+      selector: (row: Product) => row.stock,
       sortable: true,
-      cell: (row: any) => (
+      cell: (row: Product) => (
         <span className={`px-2.5 py-1 rounded-full text-[11px] font-medium ${
           row.stock > 0
             ? "bg-primary-light text-primary"
@@ -165,26 +166,24 @@ export default function Products() {
     {
       name: "Actions",
       cell: (row) => (
-        
-        <div className="flex items-center gap-1.5 ">
-          
-          <button
-            onClick={(e) => { e.stopPropagation(); router.push(`/admin/properties/${row.id}`); }}
-            className="w-7 h-7 rounded-md border border-gray-200  flex items-center justify-center hover:border-primary bg-primary transition-all"
+        <div className="flex items-center gap-1.5">
+          <Link
+            href={`/admin/properties/${row.id}`}
+            className="w-7 h-7 rounded-md border border-gray-200 flex items-center justify-center hover:border-primary bg-primary transition-all"
             title="View"
           >
             <Eye className="w-3.5 h-3.5 text-gray-400 hover:text-primary" />
-          </button>
-          <button
-            onClick={(e) => { e.stopPropagation(); router.push(`/admin/properties/${row.id}/edit`); }}
-            className="w-7 h-7 rounded-md border   flex items-center justify-center border-blue-400 hover:bg-blue-50 transition-all"
+          </Link>
+          <Link
+            href={`/admin/properties/${row.id}/edit`}
+            className="w-7 h-7 rounded-md border flex items-center justify-center border-blue-400 hover:bg-blue-50 transition-all"
             title="Edit"
           >
             <Pencil className="w-3.5 h-3.5 text-gray-400 hover:text-blue-600" />
-          </button>
+          </Link>
           <button
             onClick={(e) => { e.stopPropagation(); handleDelete(row.id); }}
-            className="w-7 h-7 rounded-md border border-gray-200  flex items-center justify-center hover:border-red-400 bg-red-50 transition-all"
+            className="w-7 h-7 rounded-md border border-gray-200 flex items-center justify-center hover:border-red-400 bg-red-50 transition-all"
             title="Delete"
           >
             <Trash2 className="w-3.5 h-3.5 text-gray-400 hover:text-red-500" />
@@ -248,13 +247,14 @@ export default function Products() {
             Manage all listed properties and their availability
           </p>
         </div>
-        <Button
-          onClick={() => router.push("/admin/add")}
-          className="bg-primary hover:bg-primary-dark text-white rounded-lg px-4 py-2.5 h-auto text-[13px] gap-2"
-        >
-          <Plus className="w-3.5 h-3.5" />
-          Add Property
-        </Button>
+        <Link href="/admin/add">
+          <Button
+            className="bg-primary hover:bg-primary-dark text-white rounded-lg px-4 py-2.5 h-auto text-[13px] gap-2"
+          >
+            <Plus className="w-3.5 h-3.5" />
+            Add Property
+          </Button>
+        </Link>
       </div>
 
       {/* Filter Bar */}

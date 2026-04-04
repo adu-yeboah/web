@@ -203,7 +203,7 @@ export default function ProfilePage() {
                     <Bell className={`w-3.5 h-3.5 ${a.icon === 'delete' ? 'text-red-500' : a.icon === 'msg' ? 'text-amber-600' : 'text-primary'}`} />
                   </div>
                   <div>
-                    <p className="text-[13px] text-gray-800 leading-snug" dangerouslySetInnerHTML={{__html: a.text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}} />
+                    <p className="text-[13px] text-gray-800 leading-snug">{a.text}</p>
                     <p className="text-[11px] text-tertiary mt-0.5">{a.time}</p>
                   </div>
                 </div>

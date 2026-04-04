@@ -29,12 +29,10 @@ export default function ProductDetails() {
   };
 
   const handleUpdate = () => {
-    console.log('Updated Property:', formData);
     // TODO: API call
   };
 
   const handleDelete = () => {
-    console.log('Delete Property ID:', property.id);
     // TODO: API call
   };
 

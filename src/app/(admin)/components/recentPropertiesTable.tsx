@@ -2,9 +2,18 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Search } from "lucide-react";
 import { useState } from "react";
-import DataTable from "react-data-table-component";
+import DataTable, { TableColumn } from "react-data-table-component";
 import { Input } from "@/components/ui/input";
 import { Select, SelectTrigger, SelectContent, SelectItem, SelectValue } from "@/components/ui/select";
+
+interface TransactionData {
+  id: string;
+  date: string;
+  client: string;
+  type: string;
+  amount: string;
+  status: string;
+}
 
 const statusStyles: Record<string, string> = {
   Completed: "bg-primary-light text-primary",
@@ -16,25 +25,25 @@ export function RecentPropertiesTable() {
   const [filterText, setFilterText] = useState("");
   const [tab, setTab] = useState("all");
 
-  const columns = [
+  const columns: TableColumn<TransactionData>[] = [
     {
       name: "Property ID",
-      selector: (row: any) => row.id,
+      selector: (row: TransactionData) => row.id,
       sortable: true,
-      cell: (row: any) => <span className="font-medium text-gray-700">{row.id}</span>,
+      cell: (row: TransactionData) => <span className="font-medium text-gray-700">{row.id}</span>,
     },
-    { name: "Date", selector: (row: any) => row.date, sortable: true,
-      cell: (row: any) => <span className="text-tertiary">{row.date}</span> },
-    { name: "Client", selector: (row: any) => row.client, sortable: true },
-    { name: "Type", selector: (row: any) => row.type,
-      cell: (row: any) => <span className="text-tertiary">{row.type}</span> },
+    { name: "Date", selector: (row: TransactionData) => row.date, sortable: true,
+      cell: (row: TransactionData) => <span className="text-tertiary">{row.date}</span> },
+    { name: "Client", selector: (row: TransactionData) => row.client, sortable: true },
+    { name: "Type", selector: (row: TransactionData) => row.type,
+      cell: (row: TransactionData) => <span className="text-tertiary">{row.type}</span> },
     {
-      name: "Amount", selector: (row: any) => row.amount, sortable: true,
-      cell: (row: any) => <span className="text-primary font-medium">{row.amount}</span>,
+      name: "Amount", selector: (row: TransactionData) => row.amount, sortable: true,
+      cell: (row: TransactionData) => <span className="text-primary font-medium">{row.amount}</span>,
     },
     {
-      name: "Status", selector: (row: any) => row.status,
-      cell: (row: any) => (
+      name: "Status", selector: (row: TransactionData) => row.status,
+      cell: (row: TransactionData) => (
         <span className={`px-2.5 py-1 rounded-full text-[11px] font-medium ${statusStyles[row.status]}`}>
           {row.status}
         </span>
@@ -42,14 +51,14 @@ export function RecentPropertiesTable() {
     },
   ];
 
-  const data = [
+  const data: TransactionData[] = [
     { id: "#PROP1023", date: "Mar 20, 2026", client: "Alice Johnson", type: "Sale", amount: "$180,000", status: "Completed" },
     { id: "#PROP1024", date: "Mar 26, 2026", client: "Bob Smith", type: "Rent", amount: "$2,400", status: "Pending" },
     { id: "#PROP1025", date: "Mar 23, 2026", client: "Charlie Brown", type: "Sale", amount: "$120,000", status: "Completed" },
     { id: "#PROP1026", date: "Apr 1, 2026", client: "Diana Mensah", type: "Rent", amount: "$3,100", status: "Cancelled" },
   ];
 
-  const filtered = data.filter((item) => {
+  const filtered: TransactionData[] = data.filter((item) => {
     const matchesTab = tab === "all" || item.status.toLowerCase() === tab;
     const matchesSearch =
       item.client.toLowerCase().includes(filterText.toLowerCase()) ||
