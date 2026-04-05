@@ -16,7 +16,7 @@ import {
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/components/ui/card"
 import { LucideIcon, Home, DollarSign, Users, Key } from "lucide-react"
 import { RecentPropertiesTable } from "../components/recentPropertiesTable"
-import { WidgetCard } from "../components/widgets"
+import { WidgetCard } from "../components/Widgets"
 
 //  Stats Cards Data ─
 const widgetsData = [
@@ -82,7 +82,7 @@ interface WidgetCardProps {
 
 
 //  Charts Components ─
-export function SalesOverviewChart() {
+ function SalesOverviewChart() {
   const activeDay = "Thu"
   return (
     <Card className="rounded-2xl bg-white border border-gray-100 shadow-sm flex-1">
@@ -118,7 +118,7 @@ export function SalesOverviewChart() {
   )
 }
 
-export function RevenueLineChart() {
+ function RevenueLineChart() {
   return (
     <Card className="rounded-2xl bg-white border border-gray-100 shadow-sm flex-1">
       <CardHeader className="pb-0 pt-5 px-6">
@@ -145,7 +145,7 @@ export function RevenueLineChart() {
   )
 }
 
-export function OccupancyChart() {
+ function OccupancyChart() {
   return (
     <Card className="rounded-2xl bg-white border border-gray-100 shadow-sm flex-1">
       <CardHeader className="pb-0 pt-5 px-6">
